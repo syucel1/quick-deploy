@@ -10,7 +10,7 @@ See the [development roadmap](ROADMAP.md) for delivered capabilities, upcoming m
 
 ## Run locally
 
-Prerequisites: JDK 17+ (21 recommended), Node.js 22.18+ with npm, .NET 10 SDK, and an OpenSSH client on the API host for discovery. Put the toolchains on PATH and set JAVA_HOME.
+Prerequisites: JDK 17+ (21 recommended), Node.js 22.18+ with npm, .NET 8 SDK or newer, and an OpenSSH client on the API host for discovery. Put the toolchains on PATH and set JAVA_HOME.
 
 From the repository root, in two terminals:
 
@@ -21,7 +21,9 @@ From the repository root, in two terminals:
 
 Open http://127.0.0.1:5174/ and select **Inventory**. Vite proxies `/api` to the API on loopback port 5080. Both processes must run. Missing API connections show an explicit error, not a sample inventory.
 
-A project-local .NET SDK was installed under the ignored `.tools/dotnet` directory during development. If using it, add its absolute directory to PATH for the terminal running Gradle. Otherwise install .NET 10 normally.
+A project-local .NET SDK was installed under the ignored `.tools/dotnet` directory during development. If using it, add its absolute directory to PATH for the terminal running Gradle. Otherwise install the .NET 8 SDK normally.
+
+The API and tests target `net8.0`. `global.json` selects the installed .NET 8 SDK; on a machine without one it rolls forward to the nearest newer SDK (9 or 10), so the project still builds there. The built API needs the ASP.NET Core 8 runtime; if only a newer major runtime is installed it rolls forward to that (`RollForward=Major`).
 
 ## Inventory
 

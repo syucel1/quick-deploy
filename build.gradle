@@ -39,7 +39,7 @@ tasks.register('webTest', Exec) {
 
 tasks.register('serverBuild', Exec) {
     group = 'build'
-    description = 'Restore and build the ASP.NET Core API in Release mode (.NET 10 SDK required).'
+    description = 'Restore and build the ASP.NET Core API in Release mode (.NET 8 SDK or newer required).'
     commandLine 'dotnet', 'build', apiProject, '--configuration', 'Release', '--nologo'
 }
 
