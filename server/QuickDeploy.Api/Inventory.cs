@@ -129,7 +129,7 @@ public sealed class InventoryStore
         if (new FileInfo(path).Length > MaxBytes) throw new InventoryValidationException(["Inventory file exceeds 512 KiB."]);
         var bytes = await File.ReadAllBytesAsync(path, cancellationToken);
         var yaml = Encoding.UTF8.GetString(bytes);
-        return new(Convert.ToHexStringLower(SHA256.HashData(bytes)), Parse(yaml), yaml);
+        return new(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(), Parse(yaml), yaml);
     }
     public async Task<InventorySnapshot> Save(string baseRevision, InventoryDocument? inventory, CancellationToken cancellationToken = default)
     {

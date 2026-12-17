@@ -462,7 +462,7 @@ public sealed class ArtifactService
         }
         if (received != expectedSize)
             throw new ArtifactImportException(422, "Artifact rejected", $"Download incomplete: received {received} of {expectedSize} bytes. Nothing was added to the library.");
-        return Convert.ToHexStringLower(hash.GetHashAndReset());
+        return Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
     }
     private static async Task<byte[]> ReadBounded(HttpResponseMessage response, int limit, CancellationToken cancellationToken)
     {

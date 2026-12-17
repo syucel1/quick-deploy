@@ -125,7 +125,7 @@ cases.Add(("Discovery persists observations separately and preserves last known 
 }));
 var teamCityBase = "https://tc.example.internal/teamcity/";
 var package = Encoding.UTF8.GetBytes(string.Concat(Enumerable.Repeat("verified-package-bytes;", 20000)));
-var packageSha = Convert.ToHexStringLower(SHA256.HashData(package));
+var packageSha = Convert.ToHexString(SHA256.HashData(package)).ToLowerInvariant();
 var teamCityOptions = new TeamCityOptions { BaseUrl = teamCityBase, Token = "tc-token" };
 async Task<InventoryStore> ArtifactInventory(string name, Action<InventoryDocument>? change = null)
 {
